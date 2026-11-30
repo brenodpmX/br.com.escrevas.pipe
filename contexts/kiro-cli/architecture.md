@@ -24,7 +24,7 @@ Transformar requisitos em uma estrutura técnica que possa ser implementada sem 
 
 1. Ler a issue da story
 2. Ler requisitos e artefatos de produto
-3. Validar consistência — se houver conflito entre artefatos, criar débito e parar
+3. Validar consistência — se houver conflito entre artefatos, criar débito no board `debito` (template `contexts/templates/issues/debito.md`), coluna do responsável (product/requirements/ux), e parar
 4. Definir estrutura, componentes e fluxos
 5. Registrar cada decisão relevante como ADR
 

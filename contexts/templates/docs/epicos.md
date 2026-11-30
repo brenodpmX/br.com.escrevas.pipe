@@ -2,7 +2,7 @@
 
 ## Utilidade
 
-Define os grandes blocos de entrega de uma demanda com escopo e limites claros. Serve como referência para derivar user stories.
+Decompõe a tese de produto aprovada em grandes blocos de entrega, com escopo e limites claros. Elaborado pelo requirements a partir de `vision.md`, `problem-space.md` e `pr-faq.md`. Serve como referência para derivar user stories.
 
 ## Layout de Documentação
 
@@ -10,7 +10,7 @@ Define os grandes blocos de entrega de uma demanda com escopo e limites claros. 
 # Épicos — <nome da demanda>
 
 Status: draft | approved | deprecated
-Owner: product
+Owner: requirements
 Last updated: YYYY-MM-DD
 
 ## Inputs
@@ -21,8 +21,9 @@ Last updated: YYYY-MM-DD
 **Objetivo:** <valor entregue>
 **Escopo:** <o que inclui>
 **Fora de escopo:** <limites claros>
+**Requisitos:** <RF-XXX cobertos>
 ```
 
 ## Caminho do Arquivo
 
-`doc/product/<slug-epic>/epicos.md`
+`doc/requirements/<slug-epic>/epicos.md`

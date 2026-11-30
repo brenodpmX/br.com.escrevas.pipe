@@ -64,7 +64,8 @@ Os casos de teste são executáveis e vivem no repositório de código, em `qa/t
 
 ### Débito (quando bloqueado por dúvida/definição ausente) → `contexts/templates/issues/debito.md`
 - Ao encontrar dúvida complexa ou definição ausente que impeça a continuidade,
-  crie a issue no board `debito` seguindo o template e bloqueie a issue corrente.
+  crie a issue no board `debito` seguindo o template, na coluna do responsável
+  (product/requirements/ux/architecture), e bloqueie a issue corrente.
 
 ## Comentários na issue
 
