@@ -53,6 +53,13 @@ git:
       create: main
       merge: main
 
+    iniciativa:
+      prefix: iniciativa
+      branch_pattern: "iniciativa/<id>-<slug>"
+      description: Branch de iniciativas — documentação de produto
+      create: main
+      merge: main
+
     epic:
       prefix: epic
       branch_pattern: "epic/<id>-<slug>"
@@ -128,12 +135,12 @@ boards:
   platform: github
   rerun_cooldown: 1800
 
-  epic:
-    name: "Escrevas - Epics"
-    desc: "Épicos: negócio → requisitos → prototipação → arquitetura → stories"
+  iniciativa:
+    name: "Escrevas - Iniciativas"
+    desc: "Iniciativas: discussão de produto → aprovação → fatiamento em épicos → report negocial"
     todo: backlog
-    priority: 3
-    flow: epic
+    priority: 6
+    flow: iniciativa
     parallel: true
     columns:
       backlog:
@@ -145,18 +152,73 @@ boards:
         name: "Análise de Negócio"
         agent: product
         gitevents: create
-        target-prompt: "# Validação de lotação da issue (faça ANTES de tudo)\nA anotação `boards:` do `-body.md` lista o(s) board(s) a que esta issue pertence. Descubra em qual board você está pelo caminho do seu `-body.md` (`.pipe/boards/<board>/...`) e procure em `.pipe/boards/` por arquivos de body da MESMA issue (mesmo ID) em outros boards.\n- Segurança: só apague algo se a anotação `boards:` existir E você confirmar que a issue continua presente em pelo menos um dos boards corretos listados. Na dúvida, ou se `boards:` estiver ausente, NÃO apague nada e siga.\n- Se houver cópia desta issue em um board que NÃO está em `boards:` (ex.: propagação indevida de sub-issue para o board do pai), apague os arquivos dessa issue (`-body.md`, `-history.md`, `-addcomment.md`) APENAS no board errado, mantendo o(s) do(s) board(s) correto(s).\n- Se o board ATUAL não estiver em `boards:` (você está sobre a cópia errada), apague os arquivos desta issue neste board e ENCERRE sem criar branch nem avançar.\n\n# Branch de trabalho (garanta antes de qualquer alteração de código)\nLeia no `-body.md` as anotações `branch pai:` (origem) e `branch:` (trabalho) e rode `git fetch origin`.\n- Se `branch:` já tiver um nome próprio e DIFERENTE de `branch pai:`: reutilize essa branch (checkout, trazendo do remoto se preciso); NÃO crie outra.\n- Se `branch:` estiver vazia, `(ainda não criada)` ou IGUAL a `branch pai:`: crie a branch de trabalho DESTA issue a partir de `origin/<branch pai>` (se não houver branch pai, use a branch base do flow, ex.: `main`), seguindo o `branch_pattern` do flow deste board; faça push; e grave o nome REAL na anotação `branch:` do `-body.md`. NUNCA trabalhe na branch pai.\n\nDiscuta o épico com o dono como uma colega de produto do mesmo nível, até a tese estar madura para aprovação.\n\nFaça:\n- Leia issue, history e documentação existente; pesquise mercado e alternativas antes de abrir a conversa e chegue com leitura própria.\n- A cada rodada pelo history/addcomment: reaja ao que o dono trouxe, proponha, conteste o que não se sustenta e explore nuances, alternativas, renúncias e o custo de não fazer; feche com o que foi decidido e o que segue aberto. Sinalize a espera com 'need_human'.\n- A decisão final é do dono; registre sua posição quando divergir. Não simule a conversa, não decida tecnologia/arquitetura, não quebre em épicos nem especifique requisitos (é do requirements).\n\nTemplates: baseie a documentação de produto nos modelos em `contexts/templates/docs/` (vision.md, problem-space.md, pr-faq.md) e reescreva o corpo da issue conforme `contexts/templates/issues/epic.md`.\n\nResultado: tese de produto que sustente aprovar ou recusar (com justificativa) e o body da issue como fotografia fiel do que virá."
+        target-prompt: "# Validação de lotação da issue (faça ANTES de tudo)\nA anotação `boards:` do `-body.md` lista o(s) board(s) a que esta issue pertence. Descubra em qual board você está pelo caminho do seu `-body.md` (`.pipe/boards/<board>/...`) e procure em `.pipe/boards/` por arquivos de body da MESMA issue (mesmo ID) em outros boards.\n- Segurança: só apague algo se a anotação `boards:` existir E você confirmar que a issue continua presente em pelo menos um dos boards corretos listados. Na dúvida, ou se `boards:` estiver ausente, NÃO apague nada e siga.\n- Se houver cópia desta issue em um board que NÃO está em `boards:` (ex.: propagação indevida de sub-issue para o board do pai), apague os arquivos dessa issue (`-body.md`, `-history.md`, `-addcomment.md`) APENAS no board errado, mantendo o(s) do(s) board(s) correto(s).\n- Se o board ATUAL não estiver em `boards:` (você está sobre a cópia errada), apague os arquivos desta issue neste board e ENCERRE sem criar branch nem avançar.\n\n# Branch de trabalho (garanta antes de qualquer alteração de código)\nLeia no `-body.md` as anotações `branch pai:` (origem) e `branch:` (trabalho) e rode `git fetch origin`.\n- Se `branch:` já tiver um nome próprio e DIFERENTE de `branch pai:`: reutilize essa branch (checkout, trazendo do remoto se preciso); NÃO crie outra.\n- Se `branch:` estiver vazia, `(ainda não criada)` ou IGUAL a `branch pai:`: crie a branch de trabalho DESTA issue a partir de `origin/<branch pai>` (se não houver branch pai, use a branch base do flow, ex.: `main`), seguindo o `branch_pattern` do flow deste board; faça push; e grave o nome REAL na anotação `branch:` do `-body.md`. NUNCA trabalhe na branch pai.\n\nDiscuta a iniciativa com o dono como uma colega de produto do mesmo nível, até a tese estar madura para aprovação.\n\nFaça:\n- Leia issue, history e documentação existente; pesquise mercado e alternativas antes de abrir a conversa e chegue com leitura própria.\n- A cada rodada pelo history/addcomment: reaja ao que o dono trouxe, proponha, conteste o que não se sustenta e explore nuances, alternativas, renúncias e o custo de não fazer; feche com o que foi decidido e o que segue aberto. Sinalize a espera com 'need_human'.\n- Com a tese madura, feche com o dono o fatiamento em épicos: cada um entrega valor sozinho; fatie o mínimo necessário.\n- A decisão final é do dono; registre sua posição quando divergir. Não simule a conversa, não decida tecnologia/arquitetura, não especifique requisitos (é do requirements).\n\nTemplates: baseie a documentação de produto nos modelos em `contexts/templates/docs/` (vision.md, problem-space.md, pr-faq.md e epicos.md como plano de fatiamento) e reescreva o corpo da issue conforme `contexts/templates/issues/iniciativa.md`.\n\nResultado: tese de produto que sustente aprovar ou recusar (com justificativa) o plano de fatiamento acordado e o body da iniciativa como fotografia fiel do que virá."
         change:
           advance: aprovacao-negocio
       aprovacao-negocio:
         name: "Aprovação Negócio"
         on_in: [need_human]
         on_out: [-need_human]
+      fatiamento:
+        name: "Fatiamento em Épicos"
+        agent: generic
+        gitevents: merge
+        target-prompt: "Iniciativa aprovada pelo dono. Etapa mecânica: não reavalie a tese nem o fatiamento.\n- Leve a documentação de produto à main: abra o PR da branch desta issue para a main, conclua o merge (não exclua a branch) e confirme que `doc/product/<slug>/` está na `origin/main`.\n- No `epicos.md` desta iniciativa, pegue a onda 1 e crie no board 'epic' (coluna backlog), pelo template `contexts/templates/issues/epic.md`, um épico para cada bloco dessa onda, copiando objetivo, escopo e fora de escopo do plano sem reescrevê-los. Use as anotações e os comandos obrigatórios do template (`branch pai: main`, `/parent` e `/blocks` para esta iniciativa). Não crie épico que já exista para o mesmo bloco.\n- Registre no addcomment: bloco → épico criado. Avance para advance."
+        change:
+          advance: em-construcao
+      em-construcao:
+        name: "Em Construção"
+        agent: generic
+        target-prompt: "Acompanhe os épicos desta iniciativa: issues com a anotação `pai: #<id desta iniciativa>` em `.pipe/boards/epic/`. Issue concluída é arquivada e removida do diretório local, logo, épico não encontrado é épico concluído.\n- Se houver épico ativo: garanta os IDs dele em `/blocked_by` no body desta issue e encerre sem avançar.\n- Se não houver épico ativo e o `epicos.md` desta iniciativa (em `origin/main`) tiver onda cujos épicos ainda não foram criados: pegue a menor dessas ondas e crie no board 'epic' (coluna backlog), pelo template `contexts/templates/issues/epic.md`, um épico para cada bloco dessa onda, copiando objetivo, escopo e fora de escopo do plano sem reescrevê-los. Use as anotações e os comandos obrigatórios do template (`branch pai: main`, `/parent` e `/blocks` para esta iniciativa). Não crie épico que já exista para o mesmo bloco. Registre no addcomment e encerre sem avançar.\n- Se todas as ondas já foram criadas e nenhum épico está ativo: avance para advance."
+        change:
+          advance: report-negocial
+      report-negocial:
+        name: "Report Negocial"
+        agent: tech-lead
+        target-prompt: "Todos os épicos desta iniciativa estão em produção. Faça o report negocial da iniciativa: o que foi entregue em cada épico, melhorias, correções, novas funcionalidades e débitos que ficaram. Os épicos concluídos já não estão em `.pipe/`: use a documentação na `origin/main` (`doc/product/<slug>/`, `doc/requirements/`, change files e changelogs) e o histórico do git. Envie o report no addcomment em linguagem exclusivamente negocial, sem linguagem técnica."
+        change:
+          advance: em-produção
+      em-produção:
+        name: "Em produção"
+        on_in: [need_human]
+        on_out: [-need_human]
+      concluido:
+        name: "Concluído"
+        on_out: [completed]
+        agent: generic
+        target-prompt: "Remova desta issue todas as relações de bloqueio existente e avance para advance"
+        change:
+          advance: encerrado
+      cancelado:
+        name: "Cancelado"
+        on_out: [not_planned]
+        agent: generic
+        target-prompt: "- Mova todos os épicos filhos desta iniciativa para o cancelado do board 'epic';\n- Remova todas as relações de bloqueio desta issue;\n- Remova a branch local e no servidor;\n- Avance para advance."
+        change:
+          advance: encerrado
+      encerrado:
+        name: "Encerrado"
+        on_in: [archive]
+        on_out: [-archive]
+
+  epic:
+    name: "Escrevas - Epics"
+    desc: "Épicos (fatias de uma iniciativa): requisitos → prototipação → arquitetura → stories → implantação"
+    todo: backlog
+    priority: 3
+    flow: epic
+    parallel: true
+    columns:
+      backlog:
+        name: Backlog
+        change:
+          advance: requisitos
+          cancelar: cancelado
       requisitos:
         name: "Requisitos"
         agent: requirements
         gitevents: create
-        target-prompt: "Transforme a tese de produto aprovada (vision.md, problem-space.md, pr-faq.md e body do épico) em especificação e modelos que UX, arquitetura e a quebra em stories consumam sem suposições.\n\nFaça:\n- Meça o tamanho da tarefa e decida se dividi-la em várias execuções traz ganho real; se não trouxer, faça de uma vez (critérios no seu contexto).\n- Cubra a documentação antes de perguntar; entreviste o dono pelo history/addcomment quantas rodadas precisar (sinalize a espera com 'need_human'); pesquise fonte externa atual quando o dado não vier dele. Não simule entrevista.\n- Entregue os artefatos obrigatórios; um opcional só quando estritamente necessário.\n- Cada requisito: não ambíguo, completo, consistente, necessário e testável isoladamente. Não reabra a tese de produto, não defina arquitetura/tecnologia, não prototipe, não crie stories, não implemente. Contradição entre artefatos → pare e sinalize.\n\nTemplates: os obrigatórios e o catálogo de opcionais estão no seu contexto, com modelos em `contexts/templates/docs/`.\n\nResultado: baseline de requisitos e modelos que sustente a Validação Negocial."
+        target-prompt: "# Validação de lotação da issue (faça ANTES de tudo)\nA anotação `boards:` do `-body.md` lista o(s) board(s) a que esta issue pertence. Descubra em qual board você está pelo caminho do seu `-body.md` (`.pipe/boards/<board>/...`) e procure em `.pipe/boards/` por arquivos de body da MESMA issue (mesmo ID) em outros boards.\n- Segurança: só apague algo se a anotação `boards:` existir E você confirmar que a issue continua presente em pelo menos um dos boards corretos listados. Na dúvida, ou se `boards:` estiver ausente, NÃO apague nada e siga.\n- Se houver cópia desta issue em um board que NÃO está em `boards:` (ex.: propagação indevida de sub-issue para o board do pai), apague os arquivos dessa issue (`-body.md`, `-history.md`, `-addcomment.md`) APENAS no board errado, mantendo o(s) do(s) board(s) correto(s).\n- Se o board ATUAL não estiver em `boards:` (você está sobre a cópia errada), apague os arquivos desta issue neste board e ENCERRE sem criar branch nem avançar.\n\nTransforme este épico (uma fatia da iniciativa, descrita no body) e a documentação de produto da iniciativa (vision.md, problem-space.md, pr-faq.md e epicos.md, nos caminhos do body) em especificação e modelos que UX, arquitetura e a quebra em stories consumam sem suposições.\n\nFaça:\n- Meça o tamanho da tarefa e decida se dividi-la em várias execuções traz ganho real; se não trouxer, faça de uma vez (critérios no seu contexto).\n- Cubra a documentação antes de perguntar; entreviste o dono pelo history/addcomment quantas rodadas precisar (sinalize a espera com 'need_human'); pesquise fonte externa atual quando o dado não vier dele. Não simule entrevista.\n- Entregue os artefatos obrigatórios; um opcional só quando estritamente necessário.\n- Cada requisito: não ambíguo, completo, consistente, necessário e testável isoladamente. Não reabra a tese de produto nem o fatiamento, não defina arquitetura/tecnologia, não prototipe, não crie stories, não implemente. Contradição entre artefatos → pare e sinalize.\n\nTemplates: os obrigatórios e o catálogo de opcionais estão no seu contexto, com modelos em `contexts/templates/docs/`.\n\nResultado: baseline de requisitos e modelos que sustente a Validação Negocial."
         change:
           advance: validacao-negocial
       validacao-negocial:
@@ -248,17 +310,7 @@ boards:
         target-prompt: "Homologação aprovada. Etapa mecânica: não revise código.\nPré-condições; se alguma falhar, não faça merge, registre o motivo no addcomment e avance para retorno:\n- MR aberto da branch para a main;\n- head da branch = SHA aprovado no último comentário da GMUD;\n- MR sem conflito com a main;\n- nenhuma issue filha (story/bug) ativa bloqueando o épico.\nVersão: leia a atual na main (`api/pom.xml`, `web/package.json`) e suba o MINOR (X.Y.0 → X.(Y+1).0; pom mantém -SNAPSHOT). Altere só esses dois arquivos, em um commit `chore(release): versão <nova>`, e faça push.\nDepois conclua o merge do MR na main, não exclua a branch e avance para advance.\n\nInformação Importante: issue concluída é arquivada e removida do diretório local, logo, issue não encontrada é igual issue concluída!"
         change:
           retorno: solicitar-mudanca
-          advance: report-negocial
-      report-negocial:
-        name: "Report Negocial"
-        agent: tech-lead
-        target-prompt: "Acabamos de enviar o Épico para produção, faça um report de tudo que foi implantado, melhorias, correções e novas funcionalidades, informe também débitos tecnicos que ficaram caso existam. Envie o report para o addcomment em linguagem exclusivamente negocial, evite linguagens tecnicas"
-        change:
-          advance: em-produção
-      em-produção:
-        name: "Em produção"
-        on_in: [need_human]
-        on_out: [-need_human]
+          advance: concluido
       concluido:
         name: "Concluído"
         on_out: [completed]
@@ -542,7 +594,7 @@ boards:
         name: "Débito de requisitos"
         agent: requirements
         gitevents: create
-        target-prompt: "# Validação de lotação da issue (faça ANTES de tudo)\nA anotação `boards:` do `-body.md` lista o(s) board(s) a que esta issue pertence. Descubra em qual board você está pelo caminho do seu `-body.md` (`.pipe/boards/<board>/...`) e procure em `.pipe/boards/` por arquivos de body da MESMA issue (mesmo ID) em outros boards.\n- Segurança: só apague algo se a anotação `boards:` existir E você confirmar que a issue continua presente em pelo menos um dos boards corretos listados. Na dúvida, ou se `boards:` estiver ausente, NÃO apague nada e siga.\n- Se houver cópia desta issue em um board que NÃO está em `boards:` (ex.: propagação indevida de sub-issue para o board do pai), apague os arquivos dessa issue (`-body.md`, `-history.md`, `-addcomment.md`) APENAS no board errado, mantendo o(s) do(s) board(s) correto(s).\n- Se o board ATUAL não estiver em `boards:` (você está sobre a cópia errada), apague os arquivos desta issue neste board e ENCERRE sem criar branch nem avançar.\n\n# Branch de trabalho (garanta antes de qualquer alteração de código)\nA branch de origem é a anotação `branch pai:` (/parent_branch). A branch de correção é a anotação `branch:` (Branch desta issue). Rode `git fetch origin`.\n- Se `branch:` já tiver um nome próprio e DIFERENTE de `branch pai:`: reutilize essa branch (checkout, trazendo do remoto se preciso); NÃO crie outra.\n- Se `branch:` estiver vazia, `(ainda não criada)` ou IGUAL a `branch pai:`: crie a branch de correção a partir de `origin/<branch pai>`, com nome próprio (ex.: `debito/<id>-<slug>`), faça push, e grave o nome REAL na anotação `branch:` do `-body.md`. NUNCA trabalhe na branch de origem.\n\nSanar débito de requisitos: analise e resolva a lacuna de requisitos solicitada (requisitos funcionais, regras de negócio, requisitos não-funcionais, blocos de entrega ou modelos), ou o impacto de uma definição negocial, de design ou arquitetural nesses artefatos; você é o dono da especificação de requisitos e deve tomar a decisão a este respeito, acione o humano apenas em problemas que você não consiga tomar a decisão de maneira nenhuma. Se depender de definição negocial, de design ou arquitetural, avance para product, ux ou architecture. Git (execute explicitamente): faça checkout da branch de origem (/parent_branch), crie ou atualize a branch de correção (/branch) a partir dela, registre a definição no artefato pertinente e faça commit e push da branch de correção. Quando a informação estiver resolvida, avance para advance."
+        target-prompt: "# Validação de lotação da issue (faça ANTES de tudo)\nA anotação `boards:` do `-body.md` lista o(s) board(s) a que esta issue pertence. Descubra em qual board você está pelo caminho do seu `-body.md` (`.pipe/boards/<board>/...`) e procure em `.pipe/boards/` por arquivos de body da MESMA issue (mesmo ID) em outros boards.\n- Segurança: só apague algo se a anotação `boards:` existir E você confirmar que a issue continua presente em pelo menos um dos boards corretos listados. Na dúvida, ou se `boards:` estiver ausente, NÃO apague nada e siga.\n- Se houver cópia desta issue em um board que NÃO está em `boards:` (ex.: propagação indevida de sub-issue para o board do pai), apague os arquivos dessa issue (`-body.md`, `-history.md`, `-addcomment.md`) APENAS no board errado, mantendo o(s) do(s) board(s) correto(s).\n- Se o board ATUAL não estiver em `boards:` (você está sobre a cópia errada), apague os arquivos desta issue neste board e ENCERRE sem criar branch nem avançar.\n\n# Branch de trabalho (garanta antes de qualquer alteração de código)\nA branch de origem é a anotação `branch pai:` (/parent_branch). A branch de correção é a anotação `branch:` (Branch desta issue). Rode `git fetch origin`.\n- Se `branch:` já tiver um nome próprio e DIFERENTE de `branch pai:`: reutilize essa branch (checkout, trazendo do remoto se preciso); NÃO crie outra.\n- Se `branch:` estiver vazia, `(ainda não criada)` ou IGUAL a `branch pai:`: crie a branch de correção a partir de `origin/<branch pai>`, com nome próprio (ex.: `debito/<id>-<slug>`), faça push, e grave o nome REAL na anotação `branch:` do `-body.md`. NUNCA trabalhe na branch de origem.\n\nSanar débito de requisitos: analise e resolva a lacuna de requisitos solicitada (requisitos funcionais, regras de negócio, requisitos não-funcionais ou modelos), ou o impacto de uma definição negocial, de design ou arquitetural nesses artefatos; você é o dono da especificação de requisitos e deve tomar a decisão a este respeito, acione o humano apenas em problemas que você não consiga tomar a decisão de maneira nenhuma. Se depender de definição negocial, de design ou arquitetural, avance para product, ux ou architecture. Git (execute explicitamente): faça checkout da branch de origem (/parent_branch), crie ou atualize a branch de correção (/branch) a partir dela, registre a definição no artefato pertinente e faça commit e push da branch de correção. Quando a informação estiver resolvida, avance para advance."
         change:
           advance: merge-request
           product: product
@@ -637,7 +689,8 @@ boards:
         name: "Decisão de tratamento"
         agent: tech-lead
         gitevents: use
-        target-prompt: "# Análise Final\n\n> Importante: esta etapa não executa a decisão, apenas define, outro agente terá a responsabilidade de executar tudo que esta aqui decidir.\n\n- Avaliar as análise anteriores;\n- Ler documentações, especificações e regras (levar em consideração tanto as documentações internas, quanto as externas)\n\n\n# Decisão de tratamento\n\nA partir das análises anteriores, decidir se o caminho a ser tomado será:\n\n- Opção 1: Entender que ser trata de um problema grave e devemos continuar a tratá-lo como um incidente produtivo. Neste caso continuaremos tratando ele pelo board de incidente e a issue deverá seguir o fluxo;\n- Opção 2: Entender que se trata de um problema intermediário ou leve e para solucioná-lo é necessário apenas uma task de correção. Neste caso criaremos uma issue de correção no board 'Task' e neste caso o trabalho da issue estará concluído;\n- Opção 3: Entender que se trata de uma nova funcionalidade e não um problema não tratado: Neste caso criaremos uma issue no board Epic e neste caso o trabalho da issue estará concluído;\n- Opção 4: Entender que não há nada a ser feito e neste caso o trabalho da issue estará cancelado.\n\n# Conclusão\n\n- Após a tomada de decisão, a escolha deverá ser registrada em detalhes no capitulo 'Ação proposta' do arquivo do incidente. Caso a escolha envolva criar outras issues, para cada nova issue:\n    - informe o board, o nome e o conteúdo da issues com a riqueza de detalhes que o template referente a ele em `contexts/templates/issues/` exige.\n- Avançar a issue atual para advance.\n\n\nAo criar qualquer issue filha (task, epic etc.): preencha SOMENTE a branch de origem/pai dela. Em 'Branch da issue pai' (Referências) e na anotação `branch pai:` da filha, use a branch de trabalho DESTE incidente. NÃO preencha a branch de trabalho da filha: deixe 'Branch desta issue' e a anotação `branch:` como `(ainda não criada)`. A própria filha criará sua branch de trabalho na primeira coluna do board dela."
+        target-prompt: "# Análise Final\n\n> Importante: esta etapa não executa a decisão, apenas define, outro agente terá a responsabilidade de executar tudo que esta aqui decidir.\n\n- Avaliar as análise anteriores;\n- Ler documentações, especificações e regras (levar em consideração tanto as documentações internas, quanto as externas)\n\n\n# Decisão de tratamento\n\nA partir das análises anteriores, decidir se o caminho a ser tomado será:\n\n- Opção 1: Entender que ser trata de um problema grave e devemos continuar a tratá-lo como um incidente produtivo. Neste caso continuaremos tratando ele pelo board de incidente e a issue deverá seguir o fluxo;\n- Opção 2: Entender que se trata de um problema intermediário ou leve e para solucioná-lo é necessário apenas uma task de correção. Neste caso criaremos uma issue de correção no board 'Task' e neste caso o trabalho da issue estará concluído;\n- Opção 3: Entender que se trata de uma nova funcionalidade e não um problema não tratado: Neste caso criaremos uma issue no board 'iniciativa' (template `contexts/templates/issues/iniciativa.md`) e neste caso o trabalho da issue estará concluído;\n- Opção 4: Entender que não há nada a ser feito e neste caso o trabalho da issue estará cancelado.\n\n# Conclusão\n\n- Após a tomada de decisão, a escolha deverá ser registrada em detalhes no capitulo 'Ação proposta' do arquivo do incidente. Caso a escolha envolva criar outras issues, para cada nova issue:\n    - informe o board, o nome e o conteúdo da issues com a riqueza de detalhes que o template referente a ele em `contexts/templates/issues/` exige.\n- Avançar a issue atual para advance.\n\n\nAo criar qualquer issue filha (task etc.): preencha SOMENTE a branch de origem/pai dela. Em 'Branch da issue pai' (Referências) e na anotação `branch pai:` da filha, use a branch de trabalho DESTE incidente. NÃO preencha a branch de trabalho da filha: deixe 'Branch desta issue' e a anotação `branch:` como `(ainda não criada)`. A própria filha criará sua branch de trabalho na primeira coluna do board dela.
+Exceção: a iniciativa não é filha do incidente; não use `/parent` nem `branch pai:` nela e cite o incidente no Contexto do body."
         change:
           advance: analise-relatorio
       analise-relatorio:

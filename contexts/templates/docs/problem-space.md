@@ -7,7 +7,7 @@ Descreve o contexto atual, os problemas identificados, seu impacto e a oportunid
 ## Layout de Documentação
 
 ```markdown
-# Problem Space — <nome do épico>
+# Problem Space — <nome da iniciativa>
 
 Status: draft | approved | deprecated
 Owner: product
@@ -31,4 +31,4 @@ Last updated: YYYY-MM-DD
 
 ## Caminho do Arquivo
 
-`doc/product/<slug-epic>/problem-space.md`
+`doc/product/<slug-iniciativa>/problem-space.md`
