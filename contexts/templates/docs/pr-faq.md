@@ -2,12 +2,12 @@
 
 ## Utilidade
 
-Documento do método Working Backwards: descreve o épico a partir do lançamento, como um press release na voz do usuário, seguido de um FAQ. O press release obriga a clareza sobre o valor para o usuário; o FAQ interno registra a discussão entre product e dono do produto (nuances, alternativas, renúncias, riscos e decisões). Complementa `vision.md` e `problem-space.md` sem repeti-los.
+Documento do método Working Backwards: descreve a iniciativa a partir do lançamento, como um press release na voz do usuário, seguido de um FAQ. O press release obriga a clareza sobre o valor para o usuário; o FAQ interno registra a discussão entre product e dono do produto (nuances, alternativas, renúncias, riscos e decisões). Complementa `vision.md` e `problem-space.md` sem repeti-los.
 
 ## Layout de Documentação
 
 ```markdown
-# PR/FAQ — <nome do épico>
+# PR/FAQ — <nome da iniciativa>
 
 Status: draft | approved | deprecated
 Owner: product
@@ -59,4 +59,4 @@ Last updated: YYYY-MM-DD
 
 ## Caminho do Arquivo
 
-`doc/product/<slug-epic>/pr-faq.md`
+`doc/product/<slug-iniciativa>/pr-faq.md`

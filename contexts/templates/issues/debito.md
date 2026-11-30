@@ -41,7 +41,7 @@ Trabalho técnico do próprio engenheiro não é débito — resolva: commit aus
 
 `debito` — abra o débito na coluna do responsável que se entende deve iniciar a correção, conforme o domínio da lacuna:
 
-- `product`: decisão de negócio (visão, problema, PR/FAQ, escopo do épico);
-- `requirements`: requisitos funcionais, regras de negócio, requisitos não-funcionais, blocos de entrega ou modelos de requisitos;
+- `product`: decisão de negócio (visão, problema, PR/FAQ, escopo da iniciativa ou fatiamento em épicos);
+- `requirements`: requisitos funcionais, regras de negócio, requisitos não-funcionais ou modelos de requisitos;
 - `ux`: fluxo de navegação ou protótipo;
 - `architecture`: decisão arquitetural.

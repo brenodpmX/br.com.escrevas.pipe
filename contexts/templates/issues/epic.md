@@ -2,29 +2,35 @@
 
 ## Utilidade
 
-Solicitação de origem humana que inicia o ciclo completo da esteira. É o nível mais alto de trabalho — acima de user stories. Passa por análise de negócio, planejamento, implementação e publicação.
+Fatia de uma iniciativa aprovada: um bloco que entrega valor sozinho e vai para produção sem esperar os demais. É criado pela coluna de fatiamento do board `iniciativa`, a partir do plano de fatiamento (`epicos.md`) do product, e passa por requisitos, prototipação, arquitetura, stories, homologação e implantação.
 
 ## Layout de Issue
 
 ```markdown
-# <título do épico>
+# <nome do épico, como no plano de fatiamento>
 
-## Descrição
-<o que o humano precisa>
+## Objetivo
+<valor entregue, copiado do plano>
 
-## Contexto
-<por que este épico existe>
+## Escopo
+<o que inclui, copiado do plano>
 
-## Resultado esperado
-<o que se espera ao final>
+## Fora de escopo
+<limites, copiados do plano>
+
+## Iniciativa
+- **Iniciativa**: #<id> — <nome da iniciativa>
+- **Documentos de produto**: `doc/product/<slug-iniciativa>/` (vision.md, problem-space.md, pr-faq.md, epicos.md)
 
 ## Referências (obrigatório)
-- **Branch desta issue**: `(ainda não criada)` — NÃO preencha este campo ao criar o épico. A branch de trabalho própria do épico é criada pelo próprio épico, na primeira coluna do board `epic`, a partir da branch da issue pai (ou de `main` quando não houver pai). Deixe sempre `(ainda não criada)` na criação.
-- **Issue pai**: #<id> — <nome da issue pai>   (use "nenhuma" quando for um épico de origem humana sem pai; preencha quando o épico nascer de outra issue, ex.: Post Mortem originado de incidente)
-- **Branch da issue pai**: `<branch-pai>`   (use "nenhuma" quando não houver issue pai)
+- **Branch desta issue**: `(ainda não criada)` — NÃO preencha este campo ao criar o épico. A branch de trabalho é criada pelo próprio épico, na primeira coluna do board `epic`, a partir da branch pai.
+- **Issue pai**: #<id> — <nome da iniciativa>
+- **Branch da issue pai**: `main`   (sempre `main`: a documentação da iniciativa já foi mergeada nela, e o épico nasce dela e volta para ela)
 
 <adicionar tags aqui>
 ```
+
+Anotações e comandos obrigatórios: `pai: #<id da iniciativa> - <nome>`, `branch pai: main`, `branch: (ainda não criada)`, `boards: epic`; `/parent #<id da iniciativa>` e `/blocks #<id da iniciativa>`.
 
 ## Board
 

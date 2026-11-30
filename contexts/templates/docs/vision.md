@@ -7,7 +7,7 @@ Define o problema central, a solução de alto nível, público-alvo e proposta 
 ## Layout de Documentação
 
 ```markdown
-# Vision — <nome do épico>
+# Vision — <nome da iniciativa>
 
 Status: draft | approved | deprecated
 Owner: product
@@ -34,4 +34,4 @@ Last updated: YYYY-MM-DD
 
 ## Caminho do Arquivo
 
-`doc/product/<slug-epic>/vision.md`
+`doc/product/<slug-iniciativa>/vision.md`
