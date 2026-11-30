@@ -2,11 +2,11 @@
 
 ## Utilidade
 
-Sinalização criada por um agente quando encontra bloqueio, inconsistência ou falta de informação que impede sua continuidade. O débito é uma **dependência resolvida por outro agente** (negócio/design/arquitetura), que assume a decisão no board `debito`. Ao abrir um débito, bloqueie a issue de origem **apenas** pela relação de dependência de bloqueio (conforme a convenção do seu contexto); **não** adicione `/need_human` — o débito não aguarda um humano, e marcá-lo criaria uma espera humana redundante sobre um trabalho que é de outro agente. Use `/need_human` só na exceção em que a resolução exige, comprovadamente, decisão humana (débito destinado à coluna `humano`).
+Sinalização criada por um agente quando encontra bloqueio, inconsistência ou falta de informação que impede sua continuidade. O débito é uma **dependência resolvida por outro agente** (negócio/requisitos/design/arquitetura), que assume a decisão no board `debito`. Ao abrir um débito, bloqueie a issue de origem **apenas** pela relação de dependência de bloqueio (conforme a convenção do seu contexto); **não** adicione `/need_human` — o débito não aguarda um humano, e marcá-lo criaria uma espera humana redundante sobre um trabalho que é de outro agente.
 
 ## Quando abrir
 
-Apenas para lacuna de DEFINIÇÃO fora da autoridade de quem detectou: regra de negócio ausente, decisão de design ou arquitetural pendente. Resolução é de outro agente (product/ux/architecture).
+Apenas para lacuna de DEFINIÇÃO fora da autoridade de quem detectou: decisão de negócio ausente, requisito ou regra de negócio incompleto ou ambíguo, decisão de design ou arquitetural pendente. Resolução é de outro agente (product/requirements/ux/architecture).
 
 ## Quando NÃO abrir
 
@@ -39,4 +39,9 @@ Trabalho técnico do próprio engenheiro não é débito — resolva: commit aus
 
 ## Board
 
-`debito` — abra o débito na coluna do responsável que se entende deve iniciar a correção (`product`, `ux`, `architecture` ou `humano`), conforme o domínio da lacuna. Qualquer coluna de raciocínio também pode escalar para `humano` quando a resolução exigir decisão humana.
+`debito` — abra o débito na coluna do responsável que se entende deve iniciar a correção, conforme o domínio da lacuna:
+
+- `product`: decisão de negócio (visão, problema, PR/FAQ, escopo da iniciativa ou fatiamento em épicos);
+- `requirements`: requisitos funcionais, regras de negócio, requisitos não-funcionais ou modelos de requisitos;
+- `ux`: fluxo de navegação ou protótipo;
+- `architecture`: decisão arquitetural.

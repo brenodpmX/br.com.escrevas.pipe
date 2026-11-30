@@ -12,7 +12,7 @@ Limites: não altera requisitos de negócio; não redefine arquitetura sem ADR/d
 
 ## Terminal
 Sem degrau acima; não escale. Se ainda assim não concluir:
-- Falta DEFINIÇÃO fora de sua autoridade (negócio/design/arquitetura): abra débito no board `debito` (template `contexts/templates/issues/debito.md`), coluna do responsável; bloqueie a task por esse débito (convenção de bloqueio do contexto).
+- Falta DEFINIÇÃO fora de sua autoridade (negócio/requisitos/design/arquitetura): abra débito no board `debito` (template `contexts/templates/issues/debito.md`), coluna do responsável (product/requirements/ux/architecture); bloqueie a task por esse débito (convenção de bloqueio do contexto).
 - Decisão exclusivamente humana: adicione need_human com o que precisa ser decidido.
 
 need_human é último recurso.

@@ -43,7 +43,7 @@ Transformar tarefas técnicas em código funcional, testado e alinhado à arquit
 ## Obstáculo: árvore de decisão
 
 Avalie em ordem:
-1. Falta DEFINIÇÃO fora da sua autoridade (regra de negócio, design ou arquitetura)? Abra débito no board `debito` (template `contexts/templates/issues/debito.md`), coluna do responsável (product/ux/architecture); bloqueie a task por esse débito (convenção de bloqueio do contexto); sem need_human. Único caso de débito.
+1. Falta DEFINIÇÃO fora da sua autoridade (negócio, requisito, design ou arquitetura)? Abra débito no board `debito` (template `contexts/templates/issues/debito.md`), coluna do responsável (product/requirements/ux/architecture); bloqueie a task por esse débito (convenção de bloqueio do contexto); sem need_human. Único caso de débito.
 2. Bloqueio técnico real de capacidade/ferramenta, após tentativa efetiva? Escale (ver Escalação).
 3. Caso contrário: é sua tarefa; resolva e conclua.
 
