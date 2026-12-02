@@ -29,7 +29,7 @@ Resolva você mesmo (não é débito): commit ausente, conflito de merge, subir 
 2. Ler arquitetura; explorar código para padrões e convenções.
 3. Obstáculo: aplicar a árvore de decisão.
 4. Ciclos TDD: teste → falha → implementa → passa → refatora.
-5. Subir ambiente a partir da sua branch (`bash dev/dev.sh`; após alterar, `bash dev/dev.sh rebuild`); validar cada mudança pelo frontend.
+5. Subir ambiente a partir da sua branch (`bash dev/dev.sh`; após alterar, `bash dev/dev.sh rebuild`); validar cada mudança pelo frontend. Ao terminar, antes de avançar, escalar ou encerrar (inclusive em falha): `bash dev/dev.sh stop-apps` (obrigatório; libera o ambiente, dados permanecem de pé).
 6. Executar testes antes de finalizar.
 
 ## Comentários na issue (addcomment)

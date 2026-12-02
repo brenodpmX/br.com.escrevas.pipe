@@ -39,7 +39,7 @@ Os casos de teste são executáveis e vivem no repositório de código, em `qa/t
 
 ## Execução — Validação (etapa execução-testes ou reteste)
 
-1. Rodar `bash qa/run.sh` (sobe a stack, aplica seeds e executa os specs em ordem, com fail-stop)
+1. Rodar `bash qa/run.sh` (sobe a stack, aplica seeds e executa os specs em ordem, com fail-stop). O script reserva o ambiente QA e o libera sozinho ao terminar (inclusive em falha). Se `phase` for `ambiente` (reservado por outra branch), não é falha de código nem de teste: rode de novo após alguns minutos; persistindo, registre e encerre sem avançar. Nunca derrube stacks de outras branches.
 2. Ler o veredito em `qa/runs/latest/result.json`
 3. Em caso de falha, analisar a causa raiz: `failed_test`, logs em `logs/`, artefatos em `artifacts/` e os pods de dados que seguem de pé (campo `access` — banco, mensageria, mailpit)
 4. Classificar a falha (o caso é escrito ANTES de existir código): erro de CÓDIGO → devolve ao desenvolvimento/correção; erro do CASO DE TESTE → volta para revisão do caso
